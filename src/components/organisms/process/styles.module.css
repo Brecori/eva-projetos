@@ -1,0 +1,365 @@
+.process {
+  --accent: var(--color-bronze);
+  --paper: var(--color-cream);
+  position: relative;
+  height: 320dvh;
+  color: var(--color-dark-blue);
+  background: var(--paper);
+  font-family: var(--font-manrope), sans-serif;
+}
+.slide {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 76px 0 24px;
+}
+.inner {
+  width: calc(100% - var(--gutter) * 2);
+  container-type: inline-size;
+}
+.split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.split > div {
+  width: 48%;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  font-size: clamp(12px, 0.84vw, 16px);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: clamp(14px, 2vw, 3.5dvh);
+}
+.label::before {
+  content: "";
+  width: 3.2vw;
+  height: 1px;
+  background: currentColor;
+}
+.slide h2,
+.slide h3,
+.timeline button span:first-child {
+  font:
+    400 min(5.7vw, 10dvh, 110px) / 1.09 var(--font-bodoni),
+    serif;
+  letter-spacing: -0.045em;
+}
+.stepArrows {
+  display: none;
+}
+.detail {
+  margin-top: clamp(24px, 2.8vw, 5dvh);
+  min-height: clamp(110px, 10vw, 190px);
+}
+.slide h3 {
+  font-size: clamp(26px, 2.85vw, 54px);
+  color: var(--accent);
+}
+.detail p {
+  font-size: var(--copy-size);
+  margin-top: clamp(10px, 1vw, 18px);
+  max-width: min(100%, 38ch);
+  text-wrap: pretty;
+  line-height: 1.6;
+}
+.model {
+  width: min(40%, 56dvh, 680px);
+  margin-inline: auto;
+  overflow: visible;
+}
+.model .current {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.model g {
+  stroke-width: 1.5;
+  --position: var(--stage, var(--fallback));
+  --drawn: clamp(0, 1 + var(--position) - var(--layer), 1);
+  transform: translateY(calc((var(--drawn) - 1) * 32px));
+}
+.model .drawing {
+  opacity: var(--drawn);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--drawn));
+}
+.model g:nth-of-type(4) {
+  transform: translateY(
+    calc(
+      (min(3, var(--position)) - 3) * 9px + max(0, var(--position) - 3) * 57px
+    )
+  );
+}
+.model g:last-child {
+  stroke-width: 1;
+  transform: none;
+}
+.timeline {
+  display: flex;
+  position: relative;
+  margin-top: clamp(36px, 4.8vw, 8dvh);
+}
+.timeline::before,
+.progress {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 88%;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-dark-blue) 25%, transparent);
+  transform-origin: left;
+}
+.progress {
+  background: var(--accent);
+}
+.timeline button {
+  width: 22%;
+  flex-shrink: 0;
+  position: relative;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.55vw, 10px);
+  font-size: clamp(12px, 1.05vw, 20px);
+  line-height: 1.4;
+  padding: clamp(16px, 1.55vw, 30px) 1vw 0 0;
+  min-height: 44px;
+}
+.timeline button span:first-child {
+  font-size: clamp(25px, 2.85vw, 54px);
+}
+.timeline button::before {
+  content: "";
+  position: absolute;
+  width: clamp(8px, 0.68vw, 13px);
+  aspect-ratio: 1;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.timeline .done::before {
+  background: var(--accent);
+}
+.timeline button[aria-current]::before {
+  outline: 1px solid var(--accent);
+  outline-offset: clamp(3px, 0.34vw, 6px);
+}
+.timeline button:is([aria-current], :hover, :focus-visible) {
+  color: var(--accent);
+}
+.timeline button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (width > 800px) {
+  .timeline button:last-child {
+    width: 12%;
+    padding-right: 0;
+  }
+}
+@media (width <= 800px),
+  (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {
+  .process {
+    height: auto;
+    scroll-margin-top: var(--nav-offset);
+  }
+  .slide {
+    position: relative;
+    height: auto;
+    padding: 84px 0 64px;
+  }
+  .inner {
+    width: calc(100% - var(--gutter) * 2);
+  }
+  .split {
+    display: block;
+  }
+  .split > div {
+    width: 100%;
+  }
+  .slide h2 {
+    font-size: clamp(32px, 7.6vw, 56px);
+  }
+  .headingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .stepArrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .stepArrows button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--color-dark-blue);
+    transition:
+      border-color 220ms ease,
+      color 220ms ease,
+      opacity 220ms ease;
+  }
+  .stepArrows button:not(:disabled):is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .stepArrows button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .stepArrows button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .stepArrows svg {
+    width: 20px;
+    height: 20px;
+  }
+  .slide br {
+    display: none;
+  }
+  .detail {
+    min-height: 92px;
+    margin-top: 16px;
+  }
+  .detail p {
+    max-width: 100%;
+  }
+  .model {
+    width: min(72cqw, 420px);
+    margin: 18px auto 0;
+  }
+  .timeline {
+    justify-content: space-between;
+    margin-top: 28px;
+  }
+  .timeline button {
+    width: 44px;
+    align-items: center;
+    padding: 14px 0 0;
+  }
+  .timeline button::before {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .timeline::before,
+  .progress {
+    left: 22px;
+    width: calc(100% - 44px);
+  }
+  .timeline button span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (width >= 540px) and (height < 560px) {
+  .slide {
+    padding: 70px 0 8px;
+  }
+  .inner {
+    width: min(86vw, 135dvh);
+  }
+  .split {
+    display: flex;
+  }
+  .split > div {
+    width: 55%;
+  }
+  .slide h2 {
+    font-size: 6.4cqw;
+  }
+  .slide br,
+  .label {
+    display: none;
+  }
+  .detail {
+    min-height: 90px;
+    margin-top: 2cqw;
+  }
+  .detail p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .model {
+    width: min(36%, 48dvh);
+    margin: 0;
+  }
+  .timeline {
+    margin-top: 20px;
+  }
+  .timeline button {
+    padding-top: 10px;
+  }
+  .timeline button span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process,
+  .slide {
+    height: auto;
+  }
+  .slide {
+    position: relative;
+    padding-block: 100px 64px;
+  }
+}
+@media (height < 320px), (width < 540px) and (height < 560px) {
+  .process {
+    height: auto;
+  }
+  .slide {
+    position: relative;
+    height: auto;
+    padding: 86px 0 48px;
+  }
+  .inner {
+    width: 84vw;
+  }
+  .model {
+    width: 36%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model g {
+    transition:
+      stroke 0.35s ease,
+      stroke-width 0.35s ease;
+  }
+  .detail > div {
+    animation: appear 0.5s ease-out backwards;
+  }
+  .timeline button {
+    transition: color 0.25s;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
