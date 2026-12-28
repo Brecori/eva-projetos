@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     id: 4,
     title: "Projetos Legais",
     description:
-      "Elaboramos os desenhos para aprovação em prefeituras e condomínios conforme as exigências de cada um. As pranchas mostram plantas e intervenções propostas, sem identificar os proprietários.",
+      "Elaboramos as pranchas técnicas para aprovação em prefeituras e condomínios, adequando cada projeto às normas e exigências do município.",
     images: [
       image("legal-plantas", "Plantas dos pavimentos e da cobertura"),
       image(

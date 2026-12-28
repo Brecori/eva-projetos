@@ -2,12 +2,24 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { architects, contacts } from "./const";
+import { useEffect, useRef, useState } from "react";
+import { architects, buildWhatsAppHref, contacts } from "./const";
 import S from "./styles.module.css";
 
 export const Contact = () => {
   const footer = useRef<HTMLElement>(null);
+  const [interest, setInterest] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onInterest = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail === "string" && detail.trim()) {
+        setInterest(detail.trim());
+      }
+    };
+    window.addEventListener("eva:interest", onInterest);
+    return () => window.removeEventListener("eva:interest", onInterest);
+  }, []);
 
   useEffect(() => {
     const element = footer.current;
@@ -40,15 +52,17 @@ export const Contact = () => {
             conversar?
           </h2>
           <p className={S.description}>
-            Fale diretamente com uma das arquitetas da EVA sobre o seu projeto.
+            Fale diretamente com uma das arquitetas da EVA — ambas atendem
+            qualquer tipo de projeto. Conte o que deseja fazer e a cidade do
+            imóvel para agilizarmos seu orçamento.
           </p>
         </div>
         <address>
           <div className={S.people}>
-            {architects.map(({ name, portrait, href }) => (
+            {architects.map(({ name, firstName, portrait, href }) => (
               <a
                 key={href}
-                href={href}
+                href={buildWhatsAppHref(href, firstName, interest)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

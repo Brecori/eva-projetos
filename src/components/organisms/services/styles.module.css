@@ -1,5 +1,5 @@
 .section {
-  --ease: cubic-bezier(0.22, 0.78, 0.2, 1);
+  --ease: var(--ease-editorial);
   padding: max(92px, 6.2vw) var(--gutter) max(76px, 5.4vw);
   background: var(--color-cream);
   color: var(--color-dark-blue);
@@ -70,7 +70,8 @@
 
 .reset:focus-visible,
 .entry:focus-visible,
-.pin:focus-visible {
+.pin:focus-visible,
+.cta:focus-visible {
   outline: 2px solid var(--color-bronze);
   outline-offset: 4px;
 }
@@ -237,7 +238,9 @@
 }
 
 .detail {
-  text-align: center;
+  text-align: left;
+  border-top: 1px solid color-mix(in srgb, var(--color-dark-blue) 14%, transparent);
+  padding-top: clamp(14px, 1.45vw, 28px);
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -261,10 +264,17 @@
   margin: 0 0 12px;
 }
 
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 2.2vw, 40px);
+}
+
 .detail ul {
   margin: 0;
   padding: 0;
-  font-size: clamp(15px, 1.38vw, 26px);
+  font-size: clamp(15px, 1.32vw, 24px);
   font-weight: 450;
   line-height: 1.48;
   letter-spacing: -0.012em;
@@ -272,6 +282,40 @@
 
 .detail li + li {
   margin-top: clamp(4px, 0.4vw, 9px);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  flex: none;
+  min-height: 44px;
+  padding: clamp(11px, 0.9vw, 16px) clamp(18px, 1.65vw, 30px);
+  background: var(--color-dark-blue);
+  color: var(--color-cream);
+  font: 550 clamp(14px, 1.05vw, 19px) / 1 var(--font-manrope), sans-serif;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  transition:
+    background-color 220ms ease,
+    transform 220ms var(--ease);
+}
+
+.cta svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  color: var(--color-gold);
+  transition: transform 220ms var(--ease);
+}
+
+.cta:hover {
+  background: color-mix(in srgb, var(--color-dark-blue) 88%, var(--color-bronze));
+}
+
+.cta:hover svg {
+  transform: translate(2px, -2px);
 }
 
 @media (width < 801px),
@@ -404,6 +448,12 @@
     padding-top: 18px;
   }
 
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
   .detailTitle {
     display: block;
     font-size: clamp(24px, 4.6vw, 36px);
@@ -412,6 +462,11 @@
   .detail ul {
     font-size: clamp(15px, 2.6vw, 19px);
     line-height: 1.5;
+  }
+
+  .cta {
+    font-size: clamp(14px, 2.5vw, 17px);
+    padding: 12px 20px;
   }
 
   .reset {
@@ -493,7 +548,8 @@
   }
 
   .section[data-open="true"] .detailTitle,
-  .section[data-open="true"] .detail ul {
+  .section[data-open="true"] .detail ul,
+  .section[data-open="true"] .cta {
     animation: detailIn 420ms ease-out backwards;
   }
 }
@@ -508,7 +564,9 @@
   .pin,
   .pin span,
   .detailWrap,
-  .detail {
+  .detail,
+  .cta,
+  .cta svg {
     transition: none;
   }
 }

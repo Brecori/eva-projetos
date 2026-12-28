@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -34,8 +34,6 @@ export const Services = () => {
   const isOpen = selectedIndex !== null;
   const activeService =
     selectedIndex !== null ? C.services[selectedIndex] : null;
-  const detailService =
-    displayedIndex !== null ? C.services[displayedIndex] : null;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -177,6 +175,7 @@ export const Services = () => {
                 <button
                   type="button"
                   className={S.entry}
+                  aria-controls={`service-${service.id}`}
                   aria-pressed={isSelected}
                   data-hot={isHot}
                   onClick={(event) => selectService(index, event.currentTarget)}
@@ -218,6 +217,7 @@ export const Services = () => {
                   }}
                   type="button"
                   className={S.pin}
+                  aria-controls={`service-${service.id}`}
                   style={{
                     left: `${service.pin.x}%`,
                     top: `${service.pin.y}%`,
@@ -250,20 +250,43 @@ export const Services = () => {
           aria-atomic="true"
         >
           <div className={S.detailInner}>
-            {detailService && (
-              <div
-                key={detailService.id}
-                className={S.detail}
-                aria-hidden={!isOpen}
-              >
-                <h3 className={S.detailTitle}>{detailService.title}</h3>
-                <ul>
-                  {detailService.details.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {C.services.map((service, index) => {
+              const isDetailActive = isOpen && selectedIndex === index;
+              return (
+                <div
+                  key={service.id}
+                  id={`service-${service.id}`}
+                  hidden={displayedIndex !== index}
+                  className={S.detail}
+                  aria-hidden={!isDetailActive}
+                >
+                  <h3 className={S.detailTitle}>{service.title}</h3>
+                  <div className={S.detailRow}>
+                    <ul>
+                      {service.details.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href="#contact"
+                      className={S.cta}
+                      aria-label={`${C.ctaLabel} em ${service.title}`}
+                      tabIndex={isDetailActive ? undefined : -1}
+                      onClick={() => {
+                        window.dispatchEvent(
+                          new CustomEvent("eva:interest", {
+                            detail: service.title,
+                          }),
+                        );
+                      }}
+                    >
+                      <span>{C.ctaLabel}</span>
+                      <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

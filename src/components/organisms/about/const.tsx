@@ -1,6 +1,6 @@
 export const C = {
   lines: [
-    "A EVA projetos nasceu",
+    "A EVA Projetos nasceu",
     "com o objetivo de tornar",
     "a engenharia civil e a",
     <>
