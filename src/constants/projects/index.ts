@@ -1,78 +1,101 @@
-import { Project } from "./type";
+import type { Project, ProjectImage } from "./type";
 
-// Os itens 02 a 09 são conceitos fictícios para demonstrar a galeria.
+// Portfólio da EVA, páginas 5–12: https://www.canva.com/design/DAG3NY8U-Gw/hYjzEQKphUol4vWhn5rS3g/view
+const image = (file: string, alt: string): ProjectImage => ({
+  src: `/projects/eva/${file}.webp`,
+  alt,
+});
+
 export const PROJECTS: Project[] = [
   {
     id: 1,
     title: "Projeto Júlia",
     description:
-      "Projeto de layout para um apartamento com foco em criar uma sensação de aconchego por meio de ambientes funcionais, aproveitando móveis já existentes e harmonizando estética e praticidade. O resultado é um espaço moderno, equilibrado e adaptado às necessidades dos moradores.",
-    image: "/projects/projeto-julia.png",
-    imageAlt: "Vista noturna da cidade no Projeto Júlia",
+      "O layout do apartamento aproveita os móveis que os moradores já tinham. A distribuição dos ambientes combina conforto e praticidade, do quarto ao espaço de trabalho integrado à sala.",
+    images: [
+      image(
+        "julia-jantar",
+        "Canto de jantar com banco, mesa redonda e parede terracota",
+      ),
+      image("julia-estar", "Sala de estar com bancada de trabalho e espelho"),
+      image("julia-quarto", "Quarto com cabeceira terracota e armários claros"),
+    ],
   },
   {
     id: 2,
-    title: "Apto Brisa",
+    title: "Projeto Marco",
     description:
-      "Conceito de interiores para um apartamento claro e acolhedor. A integração entre estar e jantar, os tecidos naturais e a marcenaria em madeira criam espaços leves para a rotina e para receber amigos.",
-    image: "/projects/apartamento-brisa.webp",
-    imageAlt:
-      "Sala de estar clara com sofá de linho, madeira e vista para a baía",
+      "A edícula reúne um quarto de hóspedes, uma sala de jogos e uma área de piscina. As aberturas voltadas para o pátio integram os espaços de lazer e descanso.",
+    images: [
+      image("marco-piscina", "Edícula com piscina, espreguiçadeiras e jardim"),
+      image("marco", "Vista frontal da edícula a partir da piscina"),
+    ],
   },
   {
     id: 3,
-    title: "Casa Aurora",
+    title: "Centro de Bem-Estar Animal",
     description:
-      "Conceito de residência térrea que aproxima os ambientes internos do jardim. A varanda protegida, os materiais naturais e as aberturas amplas favorecem o conforto e a convivência ao longo do dia.",
-    image: "/projects/casa-aurora.webp",
-    imageAlt: "Casa térrea contemporânea com varanda e jardim",
+      "O centro foi projetado para atender animais domésticos de pequeno porte. A escolha das cores e dos elementos arquitetônicos busca criar um ambiente acolhedor.",
+    images: [
+      image(
+        "bem-estar-animal",
+        "Vista aérea do centro e de suas áreas externas",
+      ),
+    ],
   },
   {
     id: 4,
-    title: "Casa Jardim",
+    title: "Projetos Legais",
     description:
-      "Conceito de reforma residencial pensado para trazer o verde para dentro de casa. Sala e pátio se conectam por grandes aberturas, enquanto tons neutros e texturas quentes deixam o espaço convidativo.",
-    image: "/projects/residencia-jardim.webp",
-    imageAlt: "Sala de estar aberta para um pátio com vegetação tropical",
+      "Elaboramos os desenhos para aprovação em prefeituras e condomínios conforme as exigências de cada um. As pranchas mostram plantas e intervenções propostas, sem identificar os proprietários.",
+    images: [
+      image("legal-plantas", "Plantas dos pavimentos e da cobertura"),
+      image(
+        "legal-reforma",
+        "Planta da reforma com indicação das intervenções",
+      ),
+      image("legal-cobertura", "Planta e cobertura em projeto simplificado"),
+    ],
   },
   {
     id: 5,
-    title: "Casa Horizonte",
+    title: "Projetos Executivos",
     description:
-      "Conceito de casa em terreno inclinado que valoriza a vista e acompanha a paisagem. Volumes horizontais, pedra e madeira compõem uma arquitetura discreta, com áreas sociais voltadas para o horizonte.",
-    image: "/projects/casa-horizonte.webp",
-    imageAlt: "Casa contemporânea de pedra e madeira voltada para um vale",
+      "Plantas, cortes, medidas e detalhes construtivos orientam a equipe durante a execução da obra.",
+    images: [
+      image("executivo-edicula", "Planta cotada e perspectiva da edícula"),
+      image("executivo-cortes", "Detalhamento executivo com planta e cortes"),
+    ],
   },
   {
     id: 6,
-    title: "Loft Nogueira",
+    title: "As Built",
     description:
-      "Conceito de renovação de um loft urbano com pé-direito alto e mezanino. A estrutura metálica aparente dialoga com o tijolo e a madeira, criando ambientes flexíveis sem perder o aconchego.",
-    image: "/projects/loft-nogueira.webp",
-    imageAlt: "Loft com mezanino metálico, tijolos aparentes e sala de estar",
+      "Atualizamos a documentação técnica para registrar as mudanças feitas ao longo da obra e representar o que foi construído.",
+    images: [image("as-built", "Plantas e vistas atualizadas após a execução")],
   },
   {
     id: 7,
-    title: "Apto Maré",
+    title: "Projeto Hidrossanitário",
     description:
-      "Conceito de apartamento litorâneo que traduz a paisagem em materiais e cores. Pedra clara, linho e pontos de azul compõem uma área social integrada, iluminada e aberta para a varanda.",
-    image: "/projects/apartamento-mare.webp",
-    imageAlt: "Sala e jantar em tons claros com vista para o mar",
+      "A modelagem em BIM permite visualizar em três dimensões as redes de água fria e esgoto sanitário e ajustar o percurso das tubulações.",
+    images: [
+      image(
+        "hidrossanitario",
+        "Modelo tridimensional das redes de água fria e esgoto",
+      ),
+    ],
   },
   {
     id: 8,
-    title: "Casa Refúgio",
+    title: "Projeto Elétrico",
     description:
-      "Conceito de refúgio de fim de semana em meio à natureza. Madeira, pedra e vidro formam uma casa compacta, com espaços de descanso voltados para a vista e iluminação acolhedora ao anoitecer.",
-    image: "/projects/casa-refugio.webp",
-    imageAlt: "Casa de madeira e vidro entre árvores ao anoitecer",
-  },
-  {
-    id: 9,
-    title: "Estúdio Terra",
-    description:
-      "Conceito de estúdio residencial que reúne trabalho e criação em poucos metros quadrados. A marcenaria sob medida organiza livros e materiais, enquanto a parede terracota dá identidade ao ambiente.",
-    image: "/projects/estudio-terracota.webp",
-    imageAlt: "Estúdio com parede terracota, bancada de madeira e estantes",
+      "O projeto reúne o dimensionamento técnico e a documentação executiva das instalações elétricas.",
+    images: [
+      image(
+        "eletrico",
+        "Plantas com pontos elétricos e traçados dos circuitos",
+      ),
+    ],
   },
 ];

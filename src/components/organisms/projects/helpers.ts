@@ -1,96 +1,33 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { PROJECTS } from "@/constants/projects";
-import type { Project } from "@/constants/projects/type";
-import { C } from "./const";
-
-export const PROJECT_DURATION = 10000;
-
 export const formatProjectNumber = (id: number) => String(id).padStart(2, "0");
 
-export const getProjectAriaLabel = (project: Project) =>
-  `${C.showProjectAriaLabel} ${formatProjectNumber(project.id)}: ${project.title}`;
+export function animateWave(dialog: HTMLDialogElement, closing = false) {
+  const origin = dialog.dataset.origin;
+  const collapsed = `circle(${dialog.dataset.radius}px at ${origin})`;
+  const expanded = `circle(145% at ${origin})`;
+  const start = closing ? getComputedStyle(dialog).clipPath : collapsed;
 
-export const useProjectsGallery = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const projectButtons = useRef<(HTMLButtonElement | null)[]>([]);
-  const projectList = useRef<HTMLOListElement>(null);
-  const [fadeEdges, setFadeEdges] = useState({ left: false, right: false });
+  const full = start === "none" ? expanded : start;
+  const frames = closing
+    ? [
+        { clipPath: full, opacity: 1 },
+        { clipPath: collapsed, opacity: 1, offset: 0.88 },
+        { clipPath: collapsed, opacity: 0 },
+      ]
+    : [
+        { clipPath: collapsed, opacity: 0 },
+        { clipPath: collapsed, opacity: 1, offset: 0.06 },
+        { clipPath: expanded, opacity: 1 },
+      ];
 
-  const updateFadeEdges = useCallback(() => {
-    const list = projectList.current;
-    if (!list) return;
-
-    const left = list.scrollLeft > 1;
-    const right = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
-    setFadeEdges((current) =>
-      current.left === left && current.right === right
-        ? current
-        : { left, right },
-    );
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setActiveIndex((index) => (index + 1) % PROJECTS.length);
-    }, PROJECT_DURATION);
-
-    return () => window.clearTimeout(timer);
-  }, [activeIndex]);
-
-  useEffect(() => {
-    const list = projectList.current;
-    const button = projectButtons.current[activeIndex];
-    if (!list || !button) return;
-
-    const itemLeft =
-      button.getBoundingClientRect().left -
-      list.getBoundingClientRect().left +
-      list.scrollLeft;
-    const itemRight = itemLeft + button.offsetWidth;
-
-    if (itemLeft < list.scrollLeft) list.scrollLeft = itemLeft;
-    if (itemRight > list.scrollLeft + list.clientWidth) {
-      list.scrollLeft = itemRight - list.clientWidth;
-    }
-
-    const frame = window.requestAnimationFrame(updateFadeEdges);
-    return () => window.cancelAnimationFrame(frame);
-  }, [activeIndex, updateFadeEdges]);
-
-  useEffect(() => {
-    const list = projectList.current;
-    if (!list) return;
-
-    const observer = new ResizeObserver(updateFadeEdges);
-    observer.observe(list);
-    const frame = window.requestAnimationFrame(updateFadeEdges);
-
-    return () => {
-      observer.disconnect();
-      window.cancelAnimationFrame(frame);
-    };
-  }, [updateFadeEdges]);
-
-  const selectProject = (index: number) => setActiveIndex(index);
-  const showPreviousProject = () =>
-    setActiveIndex((index) => (index - 1 + PROJECTS.length) % PROJECTS.length);
-  const showNextProject = () =>
-    setActiveIndex((index) => (index + 1) % PROJECTS.length);
-  const setProjectButton = (index: number, element: HTMLButtonElement | null) => {
-    projectButtons.current[index] = element;
-  };
-
-  return {
-    activeIndex,
-    activeProject: PROJECTS[activeIndex],
-    fadeEdges,
-    projectList,
-    selectProject,
-    setProjectButton,
-    showNextProject,
-    showPreviousProject,
-    updateFadeEdges,
-  };
-};
+  return dialog.animate(frames, {
+    duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : closing
+        ? 540
+        : 930,
+    easing: closing
+      ? "cubic-bezier(.55,0,.32,1)"
+      : "cubic-bezier(.42,.02,.26,1)",
+    fill: "backwards",
+  });
+}

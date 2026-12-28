@@ -1,240 +1,219 @@
 "use client";
 
-import clsx from "clsx";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { ProjectNavigationButton } from "@/components/atoms/project-navigation-button";
+import { Maximize2, X } from "lucide-react";
+import { type TouchEvent, useEffect, useRef, useState } from "react";
 import { PROJECTS } from "@/constants/projects";
 import { C } from "./const";
-import {
-  formatProjectNumber,
-  getProjectAriaLabel,
-  PROJECT_DURATION,
-  useProjectsGallery,
-} from "./helpers";
-import styles from "./styles.module.css";
+import { animateWave, formatProjectNumber } from "./helpers";
+import { ProjectList } from "./project-list";
+import { ProjectTitle } from "./project-title";
+import S from "./styles.module.css";
 
 export const Projects = () => {
-  const {
-    activeIndex,
-    activeProject,
-    fadeEdges,
-    projectList,
-    selectProject,
-    setProjectButton,
-    showNextProject,
-    showPreviousProject,
-    updateFadeEdges,
-  } = useProjectsGallery();
+  const section = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [index, setIndex] = useState(0);
+  const [view, setView] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const project = PROJECTS[index];
+  const current = project.images[view];
+  const ratio = ratios[current.src];
+
+  useEffect(() => {
+    const element = section.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      element.dataset.visible = "true";
+      observer.disconnect();
+    });
+    element.dataset.visible = "false";
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  function select(next: number) {
+    // As miniaturas do projeto anterior saem do DOM na troca.
+    if (document.activeElement?.closest(`.${S.strip}`)) {
+      closeButton.current?.focus({ preventScroll: true });
+    }
+    setIndex((next + PROJECTS.length) % PROJECTS.length);
+    setView(0);
+    dialog.current?.scrollTo(0, 0);
+  }
+
+  function show(next: number, circle: DOMRect, trigger: HTMLButtonElement) {
+    const panel = dialog.current;
+    if (!panel) return;
+    lastTrigger.current = trigger;
+    const radius = circle.width / 2;
+    panel.dataset.origin = `${circle.left + radius}px ${circle.top + radius}px`;
+    panel.dataset.radius = String(radius);
+    select(next);
+    setOpen(true);
+    panel.showModal();
+    animateWave(panel);
+  }
+
+  async function close() {
+    const panel = dialog.current;
+    if (!panel || panel.dataset.closing) return;
+    panel.dataset.closing = "true";
+    await animateWave(panel, true).finished;
+    panel.close();
+    delete panel.dataset.closing;
+    setOpen(false);
+    lastTrigger.current?.focus({ preventScroll: true });
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch || project.images.length <= 1) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+    if (dx < 0 && view < project.images.length - 1) {
+      setView(view + 1);
+    } else if (dx > 0 && view > 0) {
+      setView(view - 1);
+    }
+  }
 
   return (
     <section
+      ref={section}
       id="projects"
       aria-labelledby="projects-title"
-      className={clsx(
-        "overflow-hidden bg-white px-60 py-48 text-dark-blue",
-        "max-desktop1024:px-24 max-desktop1024:py-32",
-        "max-mobile:px-[3.2rem] max-mobile:py-24",
-      )}
+      className={S.section}
     >
-      <h2
-        id="projects-title"
-        className={clsx(
-          "font-cormorant text-[8rem] font-bold leading-[1.1]",
-          "max-desktop1024:text-[6.4rem]",
-          "max-mobile:text-[5.6rem]",
-        )}
-      >
-        {C.titleLeading}
-        <br />
-        <span className="text-bronze">{C.titleEmphasis}</span>
-      </h2>
-
-      <p
-        className={clsx(
-          "mt-[2.4rem] max-w-[60.6rem] font-montserrat text-[2.4rem] leading-[1.2]",
-          "max-desktop1024:mt-12 max-desktop1024:text-[2rem]",
-          "max-mobile:mt-8 max-mobile:text-[2rem]",
-        )}
-      >
-        {C.description}
-      </p>
-
-      <div
-        className={clsx(
-          "mt-28 grid grid-cols-[minmax(0,115.2rem)_minmax(0,41.8rem)] gap-20",
-          "max-desktop1024:mt-24 max-desktop1024:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] max-desktop1024:gap-12",
-          "max-mobile:mt-16 max-mobile:grid-cols-1 max-mobile:gap-12",
-        )}
-      >
-        <div className="relative aspect-video overflow-hidden rounded-xl">
-          <Image
-            src={activeProject.image}
-            alt={activeProject.imageAlt}
-            fill
-            sizes="(max-width: 600px) calc(100vw - 6.4rem), (max-width: 1024px) 60vw, 60vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent to-black/30"
-          />
+      <div className={S.intro}>
+        <div className={S.count}>
+          <span>{formatProjectNumber(PROJECTS.length)}</span> {C.countLabel}
         </div>
-
-        <div
-          className={clsx(
-            "min-w-0 pt-32",
-            "max-desktop1024:pt-12",
-            "max-mobile:pt-0",
-          )}
-        >
-          <div className="flex items-center gap-10">
-            <p
-              className={clsx(
-                "font-montserrat text-[2rem] font-semibold whitespace-nowrap text-bronze uppercase",
-                "max-desktop1024:text-[1.6rem]",
-              )}
-            >
-              {C.featuredLabel}
-            </p>
-            <span
-              aria-hidden="true"
-              className="block h-[0.2rem] w-28 shrink-0 bg-bronze"
-            />
-          </div>
-
-          <h3
-            className={clsx(
-              "mt-[3.3rem] font-cormorant text-[3.2rem] font-bold leading-[1.2]",
-              "max-desktop1024:mt-8",
-            )}
-          >
-            {activeProject.title}
-          </h3>
-          <p
-            className={clsx(
-              "mt-12 font-montserrat text-[2rem] font-light leading-[1.2]",
-              "max-desktop1024:mt-6 max-desktop1024:text-[1.6rem]",
-              "max-mobile:text-[1.8rem]",
-            )}
-          >
-            {activeProject.description}
-          </p>
-        </div>
+        <p>{C.description}</p>
       </div>
-
-      <div
-        className={clsx(
-          "mt-20 flex items-start justify-between",
-          "max-mobile:mt-16",
-        )}
-      >
-        <div>
-          <h3 className="font-manrope text-[2rem] font-semibold tracking-[0.2rem] text-bronze uppercase">
-            {C.otherProjectsLabel}
-          </h3>
-          <span
-            aria-hidden="true"
-            className="mt-6 block h-[0.2rem] w-28 bg-bronze"
-          />
-        </div>
-
-        <div className={clsx("flex items-center gap-4")}>
-          <ProjectNavigationButton
-            aria-label={C.previousProjectAriaLabel}
-            onClick={showPreviousProject}
-          >
-            <ChevronLeft aria-hidden="true" size={40} strokeWidth={1.5} />
-          </ProjectNavigationButton>
-          <ProjectNavigationButton
-            aria-label={C.nextProjectAriaLabel}
-            onClick={showNextProject}
-          >
-            <ChevronRight aria-hidden="true" size={40} strokeWidth={1.5} />
-          </ProjectNavigationButton>
-        </div>
+      <div className={S.catalog}>
+        <ProjectTitle />
+        <ProjectList onOpen={show} open={open} />
       </div>
-
-      <ol
-        ref={projectList}
-        aria-label={C.listAriaLabel}
-        onScroll={updateFadeEdges}
-        className={clsx(
-          styles.projectList,
-          fadeEdges.left && styles.fadeLeft,
-          fadeEdges.right && styles.fadeRight,
-          "mt-[2.8rem] flex w-full max-w-full overflow-x-auto",
-        )}
+      <dialog
+        data-cursor-theme="dark"
+        ref={dialog}
+        className={S.panel}
+        aria-labelledby={open ? "project-name" : undefined}
+        onCancel={(event) => {
+          event.preventDefault();
+          void close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") select(index - 1);
+          if (event.key === "ArrowRight") select(index + 1);
+        }}
       >
-        {PROJECTS.map((project, index) => {
-          const isActive = index === activeIndex;
-
-          return (
-            <li
-              key={project.id}
-              className="relative mr-12 h-36 w-[18rem] shrink-0"
-            >
-              <button
-                ref={(element) => setProjectButton(index, element)}
-                type="button"
-                aria-label={getProjectAriaLabel(project)}
-                aria-pressed={isActive}
-                onClick={() => selectProject(index)}
-                className={clsx(
-                  "block w-full origin-top-left text-left font-manrope text-dark-blue transition-transform duration-300 ease-out",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
-                  "motion-reduce:transition-none",
-                  !isActive && "scale-90",
-                )}
+        <div className={S.top}>
+          <button
+            ref={closeButton}
+            type="button"
+            aria-label={C.close}
+            onClick={close}
+          >
+            <X aria-hidden="true" />
+          </button>
+          <span>EVA Projetos</span>
+        </div>
+        {open && (
+          <>
+            <div className={S.content}>
+              <div
+                className={S.media}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
               >
-                <span
-                  className={clsx(
-                    "block font-bold leading-[1.2] transition-[opacity,color,font-size] duration-300 ease-out",
-                    "motion-reduce:transition-none",
-                    isActive
-                      ? "text-[2.4rem] text-bronze"
-                      : "text-[2rem] opacity-50",
-                  )}
+                <a
+                  href={current.src}
+                  style={{
+                    aspectRatio: ratio ?? 16 / 10,
+                    width: ratio
+                      ? `min(100%, var(--media-height) * ${ratio})`
+                      : "min(100%, var(--media-height) * 1.6)",
+                  }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${C.enlarge} (abre em nova aba)`}
                 >
-                  {formatProjectNumber(project.id)}
-                </span>
-                <span
-                  className={clsx(
-                    "mt-[0.8rem] block text-[2.2rem] font-bold leading-[1.2] whitespace-nowrap transition-opacity duration-300 ease-out",
-                    "motion-reduce:transition-none",
-                    !isActive && "opacity-50",
-                  )}
-                >
-                  {project.title}
-                </span>
-              </button>
-
-              {index < PROJECTS.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-4 right-0 h-26 w-[0.2rem] bg-dark-blue/50"
-                />
-              )}
-
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 h-[0.3rem] w-60 bg-bronze/50"
-                >
-                  <span
-                    key={activeIndex}
-                    style={{ animationDuration: `${PROJECT_DURATION}ms` }}
-                    className={clsx(
-                      styles.progress,
-                      "block h-full w-full bg-bronze",
-                    )}
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 56vw"
+                    loading="eager"
+                    onLoad={({ currentTarget }) =>
+                      setRatios((prev) => ({
+                        ...prev,
+                        [current.src]:
+                          currentTarget.naturalWidth /
+                          currentTarget.naturalHeight,
+                      }))
+                    }
                   />
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                  {ratio && <Maximize2 aria-hidden="true" />}
+                </a>
+              </div>
+              <div className={S.details}>
+                <div key={project.id} aria-live="polite">
+                  <span className={S.counter}>
+                    {formatProjectNumber(index + 1)} /{" "}
+                    {formatProjectNumber(PROJECTS.length)}
+                  </span>
+                  <h3 id="project-name">{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+              </div>
+            </div>
+            {project.images.length > 1 && (
+              <div
+                key={project.id}
+                className={S.strip}
+                role="group"
+                aria-label={C.views}
+              >
+                {project.images.map(({ src, alt }, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={alt}
+                    aria-pressed={i === view}
+                    onClick={() => setView(i)}
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 27vw, 160px"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </dialog>
     </section>
   );
 };
