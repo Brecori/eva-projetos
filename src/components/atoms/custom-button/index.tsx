@@ -1,55 +1,43 @@
 import clsx from "clsx";
-import { MoveRight } from "lucide-react";
-import { CustomButtonProps } from "./props";
+import { ArrowUpRight, MoveRight } from "lucide-react";
+import type { CustomButtonProps } from "./props";
 
 export const CustomButton = ({
   children,
-  href,
+  variant = "primary",
   isExternal = false,
   className,
+  ...props
 }: CustomButtonProps) => {
+  const isPrimary = variant === "primary";
+  const Icon = isPrimary ? MoveRight : ArrowUpRight;
+
   return (
     <a
-      href={href}
+      {...props}
       className={clsx(
-        "relative inline-block w-max overflow-hidden whitespace-nowrap font-montserrat text-[2rem] font-semibold uppercase",
-        "group",
+        "group inline-flex w-max items-center justify-center whitespace-nowrap font-manrope text-[2rem] font-medium",
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-blue",
+        "max-mobile:min-h-[44px] max-mobile:text-[max(1.8rem,14px)]",
+        isPrimary
+          ? "h-[7rem] gap-[3.2rem] bg-dark-blue px-[3.4rem] text-cream!"
+          : "h-[5.4rem] gap-[2.2rem] border-b-[1.5px] border-bronze text-dark-blue!",
         className,
       )}
-      target={isExternal ? "_blank" : "_self"}
-      rel={isExternal ? "noopener noreferrer" : undefined}
+      target={isExternal ? "_blank" : props.target}
+      rel={isExternal ? "noopener noreferrer" : props.rel}
     >
-      <div
+      {children}
+      <Icon
+        aria-hidden="true"
+        strokeWidth={1.25}
         className={clsx(
-          "relative flex w-max translate-x-0 items-center transition-transform duration-400 ease-in-out",
-          "group-hover:translate-x-[4.6rem]",
+          "size-[3rem] motion-safe:transition-transform motion-safe:duration-300",
+          isPrimary
+            ? "motion-safe:group-hover:translate-x-2"
+            : "motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1",
         )}
-      >
-        <div
-          className={clsx("absolute top-0 right-full flex items-center pr-8")}
-          aria-hidden="true"
-        >
-          <MoveRight
-            strokeWidth={1}
-            size={32}
-            className={clsx(
-              "text-bronze opacity-0 transition-opacity duration-400 ease-in-out",
-              "group-hover:opacity-100",
-            )}
-          />
-        </div>
-        <div className={clsx("flex items-center gap-8 text-dark-blue")}>
-          {children}
-          <MoveRight
-            strokeWidth={1}
-            size={32}
-            className={clsx(
-              "text-bronze opacity-100 transition-opacity duration-400 ease-in-out",
-              "group-hover:opacity-0",
-            )}
-          />
-        </div>
-      </div>
+      />
     </a>
   );
 };
