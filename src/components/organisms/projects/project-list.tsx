@@ -28,7 +28,9 @@ export function ProjectList({ open, onOpen }: ProjectListProps) {
     if (reduced.matches) return;
 
     // Uma repetição completa por ciclo, com velocidade independente do título.
-    const width = track.firstElementChild!.getBoundingClientRect().width;
+    const width = track.firstElementChild?.getBoundingClientRect().width ?? 0;
+    if (width <= 0) return;
+
     const speed = Math.max(68, window.innerWidth * 0.078);
     const loop = track.animate(
       [
@@ -37,13 +39,24 @@ export function ProjectList({ open, onOpen }: ProjectListProps) {
       ],
       { duration: (1000 * width) / speed, iterations: Infinity },
     );
-    loop.playbackRate = 0;
-    const start = performance.now();
-    let frame: number;
+    // Acelera suavemente nos primeiros 650ms sem usar updatePlaybackRate
+    // (evita currentTime negativo no Chromium durante trocas rápidas de hover).
+    const RAMP_MS = 650;
+    loop.pause();
+    loop.currentTime = 0;
+
+    let start: number | null = null;
+    let frame = 0;
     function accelerate(now: number) {
-      const progress = Math.min(1, (now - start) / 650);
-      loop.updatePlaybackRate(1 - (1 - progress) ** 3);
-      if (progress < 1) frame = requestAnimationFrame(accelerate);
+      if (start === null) start = now;
+      const t = Math.min(1, Math.max(0, (now - start) / RAMP_MS));
+      const virtualMs = RAMP_MS * (t - (1 - (1 - t) ** 4) / 4);
+      loop.currentTime = virtualMs;
+      if (t < 1) {
+        frame = requestAnimationFrame(accelerate);
+      } else {
+        loop.play();
+      }
     }
     frame = requestAnimationFrame(accelerate);
     return () => {
