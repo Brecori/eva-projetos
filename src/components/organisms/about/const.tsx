@@ -1,15 +1,12 @@
-import { CustomBr } from "@/components/atoms/custom-br";
-
 export const C = {
-  title: (
+  lines: [
+    "A EVA projetos nasceu",
+    "com o objetivo de tornar",
+    "a engenharia civil e a",
     <>
-      A EVA projetos nasceu <CustomBr breakpoint="mobile" />
-      com o objetivo de tornar
-      <CustomBr breakpoint="mobile" /> a engenharia civil e a{" "}
-      <CustomBr breakpoint="mobile" />
-      arquitetura mais acessível <CustomBr breakpoint="mobile" />
-      para cada cliente.
-    </>
-  ),
-  imageAlt: "Poltrona em um ambiente iluminado por uma janela",
+      arquitetura <em className="text-bronze">mais acessível</em>
+    </>,
+    "para cada cliente.",
+  ],
+  imageAlt: "Sala integrada ao jardim por uma ampla abertura de vidro",
 };

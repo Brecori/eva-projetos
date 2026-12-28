@@ -1,0 +1,226 @@
+.section {
+  --crop: inset(0 0 0 54%);
+  --start: translateX(-54vw);
+  --ease: cubic-bezier(0.19, 0.84, 0.21, 1);
+}
+
+.photo {
+  clip-path: var(--crop);
+}
+
+.scrim {
+  display: none;
+}
+
+.line {
+  position: absolute;
+  inset: 0 auto 0 54%;
+  width: 2px;
+  background: var(--color-bronze);
+}
+
+.frame {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+}
+
+.row {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.13em;
+  margin-bottom: -0.13em;
+}
+
+.row > span {
+  display: block;
+}
+
+@media (width < 601px),
+  (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {
+  .section {
+    --ease: cubic-bezier(0.22, 0.78, 0.2, 1);
+    min-height: clamp(560px, 86svh, 1080px);
+    place-items: center;
+    padding: clamp(28px, 7vw, 60px) var(--gutter);
+    background: var(--color-dark-blue);
+  }
+
+  .photo {
+    clip-path: none;
+  }
+
+  .photo img {
+    object-position: 50% 58%;
+  }
+
+  .scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-dark-blue) 14%, transparent) 0%,
+      color-mix(in srgb, var(--color-dark-blue) 26%, transparent) 100%
+    );
+    pointer-events: none;
+  }
+
+  .line {
+    display: none;
+  }
+
+  .frame {
+    top: clamp(24px, 6.5vw, 56px);
+    right: var(--gutter);
+    left: var(--gutter);
+    width: calc(100% - var(--gutter) * 2);
+    height: calc(100% - clamp(48px, 13vw, 112px));
+    z-index: 1;
+  }
+
+  .frame rect {
+    stroke-width: 1.4;
+  }
+
+  .card {
+    z-index: 2;
+    width: calc(100% - clamp(32px, 10vw, 96px));
+    max-width: 620px;
+    min-height: clamp(300px, 46svh, 540px);
+    display: flex;
+    align-items: center;
+    padding: clamp(28px, 8vw, 64px) clamp(20px, 5.8vw, 52px);
+    background: var(--color-cream);
+    color: var(--color-dark-blue);
+  }
+
+  .title {
+    margin-top: 0;
+    padding-left: 0;
+    font-size: clamp(19px, 5.3vw, 40px);
+    line-height: 1.22;
+    letter-spacing: -0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-visible] {
+    --play: running;
+  }
+
+  .section[data-visible="false"] {
+    --play: paused;
+  }
+
+  .section[data-visible] .photo {
+    animation: slide 2s var(--ease) var(--play) backwards;
+  }
+
+  .section[data-visible] .photo img {
+    animation: drift 2.5s var(--ease) var(--play) backwards;
+  }
+
+  .section[data-visible] .line {
+    animation: move 2s var(--ease) var(--play) backwards;
+  }
+
+  .section[data-visible] .frame rect {
+    stroke-dasharray: 1;
+    animation: draw 1.55s var(--ease) 560ms var(--play) backwards;
+  }
+
+  .section[data-visible] .row > span {
+    animation: rise 1.05s var(--ease) var(--play) backwards;
+    animation-delay: calc(450ms + var(--index, 0) * 130ms);
+  }
+
+  .row:nth-child(2) {
+    --index: 1;
+  }
+  .row:nth-child(3) {
+    --index: 2;
+  }
+  .row:nth-child(4) {
+    --index: 3;
+  }
+  .row:nth-child(5) {
+    --index: 4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width < 601px),
+  (prefers-reduced-motion: no-preference) and (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {
+  .section[data-visible] .photo {
+    animation: none;
+  }
+
+  .section[data-visible] .photo img {
+    animation: settle 1.6s var(--ease) var(--play) backwards;
+  }
+
+  .section[data-visible] .frame rect {
+    animation: draw 1.15s var(--ease) 120ms var(--play) backwards;
+  }
+
+  .section[data-visible] .card {
+    animation: fillUp 900ms var(--ease) 420ms var(--play) backwards;
+  }
+
+  .section[data-visible] .row > span {
+    animation: rise 760ms var(--ease) var(--play) backwards;
+    animation-delay: calc(700ms + var(--index, 0) * 90ms);
+  }
+}
+
+@keyframes slide {
+  0%,
+  10% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes move {
+  0%,
+  10% {
+    transform: var(--start);
+  }
+}
+
+@keyframes drift {
+  0%,
+  8% {
+    transform: scale(1.14) translateX(-3%);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes fillUp {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}

@@ -1,57 +1,82 @@
-import { C } from "./const";
+"use client";
+
 import clsx from "clsx";
 import Image from "next/image";
-import { ReactNode } from "react";
+import { useEffect, useRef } from "react";
+import { C } from "./const";
+import S from "./styles.module.css";
 
-export const About = (): ReactNode => {
+export const About = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.25) return;
+        section.dataset.visible = "true";
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+
+    section.dataset.visible = "false";
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       aria-labelledby="about-title"
       className={clsx(
-        "flex items-start justify-between bg-cream-gradient px-60 py-48 text-dark-blue",
-        "max-desktop1024:px-24 max-desktop1024:py-32",
-        "max-mobile:px-[3.2rem] max-mobile:py-24",
+        S.section,
+        "relative isolate grid min-h-svh scroll-mt-[var(--nav-offset)] items-center overflow-hidden bg-cream text-dark-blue",
       )}
     >
-      <div
+      <div className={clsx(S.photo, "absolute inset-0 overflow-hidden")}>
+        <Image
+          src="/projects/residencia-jardim.webp"
+          alt={C.imageAlt}
+          fill
+          sizes="(max-width: 600px) 110vw, 100vw"
+          className="object-cover object-[50%_55%]"
+        />
+      </div>
+      <div className={S.scrim} aria-hidden="true" />
+      <div className={S.line} aria-hidden="true" />
+      <svg
+        aria-hidden="true"
         className={clsx(
-          "flex min-w-0 flex-1 flex-row items-center justify-between",
-          "max-desktop1024:gap-12",
-          "max-mobile:flex-col max-mobile:gap-48",
+          S.frame,
+          "absolute top-[13.33%] right-[4.5%] h-[77.78%] w-[36.5%]",
         )}
       >
+        <rect
+          width="100%"
+          height="100%"
+          pathLength="1"
+          fill="none"
+          stroke="var(--color-cream)"
+        />
+      </svg>
+      <div className={S.card}>
         <h2
           id="about-title"
           className={clsx(
-            "relative m-0 shrink-0 pl-30 font-montserrat text-[5.6rem] font-normal leading-[1.18] tracking-[-0.04em]",
-            "max-desktop1024:mt-0 max-desktop1024:text-[3.6rem]",
-            "mobile:max-desktop1024:min-w-0 mobile:max-desktop1024:flex-1 mobile:max-desktop1024:pl-16",
-            "max-mobile:w-full max-mobile:text-[3.2rem] max-mobile:leading-[1.28]",
-            "before:absolute before:top-1/2 before:left-0 before:h-200 before:w-[0.3rem] before:translate-y-[-50%] before:bg-bronze before:content-['']",
-            "max-desktop1024:before:h-144",
-            "mobile:max-desktop1024:before:h-112",
+            S.title,
+            "relative mt-[2.3vw] pl-[var(--gutter)] font-bodoni text-[3.88vw] leading-[1.16] font-normal tracking-[-0.045em]",
           )}
         >
-          {C.title}
+          {C.lines.map((line, index) => (
+            <span key={index} className={S.row}>
+              <span>{line} </span>
+            </span>
+          ))}
         </h2>
-
-        <div
-          className={clsx(
-            "flex h-[64.6rem] w-[49.2rem] shrink-0 rounded-t-[25rem] border-2 border-bronze p-8",
-            "max-desktop1024:h-[36.8rem] max-desktop1024:w-md",
-            "max-mobile:h-160 max-mobile:w-3/5 max-mobile:p-[1.2rem]",
-          )}
-        >
-          <Image
-            src="/sobre/image-1.png"
-            alt={C.imageAlt}
-            width={563}
-            height={750}
-            sizes="(max-width: 599px) calc(100vw - 8.8rem), 452px"
-            className="h-full w-full rounded-t-[25rem] object-cover"
-          />
-        </div>
       </div>
     </section>
   );
