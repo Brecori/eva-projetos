@@ -1,16 +1,44 @@
-@keyframes menu-top-open { 0% { transform: translateY(0); } 50% { transform: translateY(1.2rem) rotate(0); } 100% { transform: translateY(1.2rem) rotate(45deg); } }
-@keyframes menu-top-close { 0% { transform: translateY(1.2rem) rotate(45deg); } 50% { transform: translateY(1.2rem) rotate(0); } 100% { transform: translateY(0) rotate(0); } }
-@keyframes menu-bottom-open { 0% { transform: translateY(0); } 50% { transform: translateY(-1.2rem) rotate(0); } 100% { transform: translateY(-1.2rem) rotate(-45deg); } }
-@keyframes menu-bottom-close { 0% { transform: translateY(-1.2rem) rotate(-45deg); } 50% { transform: translateY(-1.2rem) rotate(0); } 100% { transform: translateY(0) rotate(0); } }
-
-.line {
-  animation-duration: 0.7s;
-  animation-timing-function: cubic-bezier(0.5, 0.2, 0.2, 1.01);
-  animation-fill-mode: forwards;
-  transition: background-color 0.3s ease-in-out;
+.toggle {
+  display: flex;
+  gap: clamp(9px, 1.05vw, 20px);
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  font:
+    550 clamp(12.5px, 0.92vw, 16px) var(--font-manrope),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
 }
-
-.topOpen { animation-name: menu-top-open; }
-.topClose { animation-name: menu-top-close; }
-.bottomOpen { animation-name: menu-bottom-open; }
-.bottomClose { animation-name: menu-bottom-close; }
+.icon {
+  width: clamp(24px, 2.15vw, 41px);
+  display: grid;
+  gap: 8px;
+}
+.icon::before,
+.icon::after {
+  content: "";
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: center;
+}
+.icon::after {
+  transform: scaleX(0.72);
+  transform-origin: left;
+}
+.toggle:hover .icon::after {
+  transform: scaleX(1);
+}
+.toggle[aria-expanded="true"] .icon::before {
+  transform: translateY(4.75px) rotate(45deg);
+}
+.toggle[aria-expanded="true"] .icon::after {
+  transform: translateY(-4.75px) rotate(-45deg);
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon::before,
+  .icon::after {
+    transition: transform 0.55s var(--ease);
+  }
+}
