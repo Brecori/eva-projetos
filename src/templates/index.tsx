@@ -20,10 +20,10 @@ export const HomeTemplate = (): ReactNode => {
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Header />
         <About />
-        <Approvals />
         <Services />
         <OnlineService />
         <Projects />
+        <Approvals />
         <Process />
         <Faq />
       </main>
