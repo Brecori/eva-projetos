@@ -1,0 +1,102 @@
+.wordmark {
+  isolation: isolate;
+}
+
+.stencil {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  display: block;
+  pointer-events: none;
+}
+
+.curtains rect {
+  transform: translateY(-390px);
+}
+
+.scrollCue {
+  display: none;
+}
+
+@media (width < 601px),
+  (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {
+  .header {
+    min-height: 100svh;
+    justify-content: center;
+    padding-top: 96px;
+    padding-bottom: 84px;
+    gap: clamp(20px, 5.5vw, 38px);
+  }
+
+  .scrollCue {
+    position: absolute;
+    bottom: clamp(18px, 4svh, 40px);
+    left: var(--gutter);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 44px;
+    font:
+      550 clamp(12px, 2.2vw, 15px) / 1 var(--font-manrope),
+      sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-bronze);
+  }
+
+  .scrollCue svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  .scrollCue:focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtains rect {
+    animation: revealCurtain 1.15s cubic-bezier(0.2, 0.84, 0.21, 1) both;
+  }
+
+  .curtains rect:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .curtains rect:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .description {
+    animation: slideUp 560ms cubic-bezier(0.2, 0.84, 0.21, 1) backwards;
+  }
+
+  .scrollCue {
+    animation: rise 620ms 340ms cubic-bezier(0.2, 0.84, 0.21, 1) backwards;
+  }
+}
+
+@keyframes revealCurtain {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-390px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2vw);
+  }
+}
