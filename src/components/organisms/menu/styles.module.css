@@ -25,14 +25,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: clamp(14px, 2vw, 36px);
   padding: clamp(36px, 8.6dvh, 124px) 0 clamp(44px, 11dvh, 165px);
 }
 .panel li a {
   display: flex;
   flex-direction: column;
   gap: clamp(10px, 1vw, 18px);
+  white-space: nowrap;
   font:
-    400 clamp(28px, 3.35vw, 72px) / 1.15 var(--font-bodoni),
+    400 clamp(21px, 2.7vw, 56px) / 1.15 var(--font-bodoni),
     serif;
   letter-spacing: -0.04em;
 }
@@ -81,9 +83,10 @@
     flex-direction: row;
     align-items: baseline;
     gap: clamp(14px, 4vw, 28px);
-    min-height: 52px;
-    padding: clamp(12px, 1.8dvh, 22px) 0;
-    font-size: clamp(26px, 6vw, 46px);
+    min-height: 48px;
+    padding: clamp(10px, 1.5dvh, 18px) 0;
+    font-size: clamp(24px, 5.5vw, 42px);
+    white-space: normal;
   }
   .panel li span {
     font-size: clamp(12px, 1.8vw, 15px);
@@ -120,6 +123,6 @@
     transition-duration: 0.45s, 0.65s;
   }
   .overlay[data-open="true"] .meta {
-    transition-delay: 0.42s;
+    transition-delay: 0.46s;
   }
 }

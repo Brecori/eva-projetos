@@ -6,6 +6,7 @@ import { Services } from "@/components/organisms/services";
 import { OnlineService } from "@/components/organisms/online-service";
 import { Projects } from "@/components/organisms/projects";
 import { Process } from "@/components/organisms/process";
+import { Faq } from "@/components/organisms/faq";
 import { Contact } from "@/components/organisms/contact";
 import { ReactNode } from "react";
 
@@ -24,6 +25,7 @@ export const HomeTemplate = (): ReactNode => {
         <OnlineService />
         <Projects />
         <Process />
+        <Faq />
       </main>
       <Contact />
     </>

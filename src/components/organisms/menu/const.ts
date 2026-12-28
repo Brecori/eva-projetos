@@ -4,5 +4,6 @@ export const links = [
   { label: "Atendimento", href: "#online-service" },
   { label: "Projetos", href: "#projects" },
   { label: "Etapas", href: "#process" },
+  { label: "Dúvidas", href: "#faq" },
   { label: "Contato", href: "#contact" },
 ];

@@ -16,7 +16,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     const darkSections = Array.from(
-      document.querySelectorAll("#approvals, #online-service"),
+      document.querySelectorAll("#approvals, #online-service, #faq"),
     );
     let rafId: number | null = null;
     const update = () => {
