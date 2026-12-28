@@ -112,10 +112,10 @@
     animation: none;
   }
   .strip[data-visible] li {
-    animation: rise 0.85s cubic-bezier(0.22, 0.78, 0.22, 1) 0.28s backwards;
+    animation: rise 760ms var(--ease-editorial) 180ms backwards;
   }
   .strip[data-visible] li + li {
-    animation-delay: 0.46s;
+    animation-delay: 320ms;
   }
   .strip[data-visible="false"] :is(.label, li) {
     animation-play-state: paused;

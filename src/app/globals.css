@@ -30,6 +30,8 @@
   --copy-size: clamp(15px, 1.24vw, 23px);
   --gutter: 6.4vw;
   --nav-offset: 76px;
+  --ease-editorial: cubic-bezier(0.22, 0.78, 0.2, 1);
+  --ease-ui: cubic-bezier(0.2, 0.72, 0.22, 1);
 }
 
 @media (width <= 800px) {

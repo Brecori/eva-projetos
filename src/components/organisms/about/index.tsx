@@ -13,13 +13,19 @@ export const About = () => {
     const section = sectionRef.current;
     if (!section || !("IntersectionObserver" in window)) return;
 
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+      section.dataset.visible = "true";
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio < 0.25) return;
+        if (!entry.isIntersecting) return;
         section.dataset.visible = "true";
         observer.disconnect();
       },
-      { threshold: 0.25 },
+      { threshold: 0.14 },
     );
 
     section.dataset.visible = "false";

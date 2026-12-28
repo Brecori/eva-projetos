@@ -1,7 +1,7 @@
 import { type RefObject, useEffect } from "react";
 
 const TRIGGER_ONLY_QUERY =
-  "(width < 800px), (width <= 1280px) and (orientation: portrait) and (pointer: coarse)";
+  "(width <= 800px), (width <= 1280px) and (orientation: portrait) and (pointer: coarse)";
 
 function computeScrollProgress(section: HTMLElement) {
   const rect = section.getBoundingClientRect();
@@ -76,7 +76,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>) {
         return;
       }
       const startTime = performance.now();
-      const duration = 2500;
+      const duration = 1800;
 
       function step(now: number) {
         if (!section) return;
@@ -118,7 +118,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>) {
         playOnce();
         triggerObserver.disconnect();
       },
-      { threshold: 0.28 },
+      { threshold: 0.14 },
     );
     triggerObserver.observe(section);
 
@@ -137,7 +137,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>) {
           const rect = section?.getBoundingClientRect();
           if (
             rect &&
-            rect.top < window.innerHeight * 0.72 &&
+            rect.top < window.innerHeight * 0.86 &&
             rect.bottom > 0
           ) {
             playOnce();

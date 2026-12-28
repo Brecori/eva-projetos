@@ -41,38 +41,26 @@ export const Header = () => (
           className={S.stencil}
         >
           <defs>
-            <clipPath id="eva-letter-e">
-              <path d={PATH_E} />
+            <clipPath id="eva-zone-e">
+              <path d="M-4 -4H338V384H-4Z" />
             </clipPath>
-            <clipPath id="eva-letter-v">
-              <path d={PATH_V} />
+            <clipPath id="eva-zone-v">
+              <path d="M338 -4H719L583 384H338Z" />
             </clipPath>
-            <clipPath id="eva-letter-a">
-              <path clipRule="evenodd" d={PATH_A} />
+            <clipPath id="eva-zone-a">
+              <path d="M719 -4H1004V384H583Z" />
             </clipPath>
           </defs>
           <g className={S.curtains} fill="var(--color-cream)">
-            <rect
-              x="0"
-              y="0"
-              width="1000"
-              height="380"
-              clipPath="url(#eva-letter-e)"
-            />
-            <rect
-              x="0"
-              y="0"
-              width="1000"
-              height="380"
-              clipPath="url(#eva-letter-v)"
-            />
-            <rect
-              x="0"
-              y="0"
-              width="1000"
-              height="380"
-              clipPath="url(#eva-letter-a)"
-            />
+            <g clipPath="url(#eva-zone-e)">
+              <rect x="-4" y="-4" width="346" height="392" />
+            </g>
+            <g clipPath="url(#eva-zone-v)">
+              <rect x="334" y="-4" width="389" height="392" />
+            </g>
+            <g clipPath="url(#eva-zone-a)">
+              <rect x="579" y="-4" width="429" height="392" />
+            </g>
           </g>
           <path
             fill="var(--color-cream)"
@@ -86,11 +74,13 @@ export const Header = () => (
       className={clsx(
         S.description,
         "flex items-center gap-[1.65vw] pl-[var(--gutter)] font-bodoni text-[3.35vw] leading-[1.18] font-normal tracking-[-0.02em]",
-        "before:h-[3px] before:w-[6.4vw] before:bg-bronze max-mobile:before:h-[2px]",
         "max-desktop1024:text-[4.8vw] max-mobile:text-[5.95vw]",
       )}
     >
-      {C.description}
+      <span className={S.descriptionLine} aria-hidden="true" />
+      <span className={S.descriptionMask}>
+        <span className={S.descriptionText}>{C.description}</span>
+      </span>
     </p>
     <a href="#about" className={S.scrollCue}>
       <ArrowDown aria-hidden="true" strokeWidth={1.6} />

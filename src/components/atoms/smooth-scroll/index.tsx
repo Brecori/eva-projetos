@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 
-const WHEEL_DAMPING = 5.2;
-const MIN_ANCHOR_MS = 600;
-const MAX_ANCHOR_MS = 1150;
+const WHEEL_DAMPING = 7.8;
+const MIN_ANCHOR_MS = 500;
+const MAX_ANCHOR_MS = 1000;
 
 function normalizeWheelDelta(event: WheelEvent) {
   if (event.deltaMode === 1) return event.deltaY * 16;

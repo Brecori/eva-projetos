@@ -169,7 +169,7 @@
   }
   .lens[data-visible="true"] {
     transition:
-      transform 260ms cubic-bezier(0.2, 0.72, 0.23, 1),
+      transform 260ms var(--ease-ui),
       opacity 180ms;
   }
   .lens img {
@@ -472,7 +472,28 @@
     --play: running;
   }
   .section[data-visible] :is(.intro, .catalog h2, .list li) {
-    animation: rise 800ms cubic-bezier(0.17, 0.8, 0.2, 1) var(--play) backwards;
+    animation: rise 740ms var(--ease-editorial) var(--play) backwards;
+  }
+  .section[data-visible] .list li:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .section[data-visible] .list li:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .section[data-visible] .list li:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .section[data-visible] .list li:nth-child(5) {
+    animation-delay: 180ms;
+  }
+  .section[data-visible] .list li:nth-child(6) {
+    animation-delay: 225ms;
+  }
+  .section[data-visible] .list li:nth-child(7) {
+    animation-delay: 270ms;
+  }
+  .section[data-visible] .list li:nth-child(8) {
+    animation-delay: 315ms;
   }
 
   .panel[open] .top {

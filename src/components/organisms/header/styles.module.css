@@ -12,11 +12,36 @@
 }
 
 .curtains rect {
-  transform: translateY(-390px);
+  transform: translateY(-394px);
+}
+
+.descriptionLine {
+  width: 6.4vw;
+  height: 3px;
+  background: var(--color-bronze);
+  flex: none;
+  transform-origin: left center;
+}
+
+.descriptionMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.descriptionText {
+  display: inline-block;
 }
 
 .scrollCue {
   display: none;
+}
+
+@media (width < 601px) {
+  .descriptionLine {
+    height: 2px;
+  }
 }
 
 @media (width < 601px),
@@ -59,23 +84,27 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .curtains rect {
-    animation: revealCurtain 1.15s cubic-bezier(0.2, 0.84, 0.21, 1) both;
+    animation: revealCurtain 1.75s var(--ease-editorial) 80ms both;
   }
 
-  .curtains rect:nth-child(2) {
-    animation-delay: 120ms;
+  .curtains g:nth-child(2) rect {
+    animation-delay: 300ms;
   }
 
-  .curtains rect:nth-child(3) {
-    animation-delay: 240ms;
+  .curtains g:nth-child(3) rect {
+    animation-delay: 520ms;
   }
 
-  .description {
-    animation: slideUp 560ms cubic-bezier(0.2, 0.84, 0.21, 1) backwards;
+  .descriptionLine {
+    animation: lineGrow 1.05s 380ms var(--ease-editorial) both;
+  }
+
+  .descriptionText {
+    animation: slideSide 1.35s 520ms var(--ease-editorial) both;
   }
 
   .scrollCue {
-    animation: rise 620ms 340ms cubic-bezier(0.2, 0.84, 0.21, 1) backwards;
+    animation: rise 640ms 580ms var(--ease-editorial) backwards;
   }
 }
 
@@ -84,13 +113,20 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-390px);
+    transform: translateY(-394px);
   }
 }
 
-@keyframes slideUp {
+@keyframes lineGrow {
   from {
-    transform: translateY(12px);
+    transform: scaleX(0);
+  }
+}
+
+@keyframes slideSide {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
   }
 }
 
