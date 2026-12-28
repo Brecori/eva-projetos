@@ -1,69 +1,77 @@
-import clsx from "clsx";
-import { ReactNode } from "react";
-import { C } from "./const";
+"use client";
 
-export const OnlineService = (): ReactNode => {
+import { type CSSProperties, useRef } from "react";
+import { C } from "./const";
+import S from "./styles.module.css";
+import { useScrollProgress } from "./use-scroll-progress";
+
+type RegionStyle = CSSProperties & {
+  "--progress": number;
+};
+
+const regionStyle = (
+  index: number,
+  origin?: { x: number; y: number },
+): RegionStyle => ({
+  "--progress": index / (C.regions.length - 1),
+  ...(origin ? { transformOrigin: `${origin.x}px ${origin.y}px` } : undefined),
+});
+
+export const OnlineService = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useScrollProgress(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
+      id="online-service"
+      data-cursor-theme="dark"
       aria-labelledby="online-service-title"
-      className={clsx(
-        "bg-cream-gradient px-60 py-48 text-center text-dark-blue",
-        "max-desktop1024:px-24 max-desktop1024:py-32",
-        "max-mobile:px-[3.2rem] max-mobile:py-24",
-      )}
+      className={S.section}
     >
-      <p
-        className={clsx(
-          "flex flex-col items-center gap-12 font-montserrat text-[2.8rem] font-semibold text-bronze",
-          "max-desktop1024:text-[2.4rem]",
-          "max-mobile:gap-8",
-          "after:block after:h-[0.2rem] after:w-30 after:bg-bronze after:content-['']",
-        )}
-      >
-        {C.label}
-      </p>
-      <h2
-        id="online-service-title"
-        className={clsx(
-          "mt-18 font-cormorant text-[8rem] font-semibold leading-[1.2]",
-          "max-desktop1024:text-[6.4rem]",
-          "max-mobile:mt-12 max-mobile:text-[5.6rem]",
-        )}
-      >
-        {C.title}
-      </h2>
-      <p
-        className={clsx(
-          "mx-auto mt-8 max-w-260 font-montserrat text-[2rem] leading-[1.4]",
-          "max-mobile:text-[2.4rem] max-mobile:leading-[1.6]",
-        )}
-      >
-        {C.description}
-      </p>
-      <ul
-        className={clsx(
-          "relative mx-auto mt-48 grid max-w-[152rem] grid-cols-5",
-          "max-desktop1024:mt-48",
-          "max-mobile:mt-20 max-mobile:w-fit max-mobile:grid-cols-1 max-mobile:py-12",
-          "before:absolute before:top-[0.45rem] before:right-[10%] before:left-[10%] before:h-[0.1rem] before:bg-bronze before:content-['']",
-          "max-mobile:before:top-24 max-mobile:before:bottom-24 max-mobile:before:right-auto max-mobile:before:left-[0.45rem] max-mobile:before:h-auto max-mobile:before:w-[0.1rem]",
-          "after:absolute after:top-[0.45rem] after:inset-x-0 after:h-[0.1rem] after:bg-[linear-gradient(to_right,transparent,var(--color-bronze)_10%,var(--color-bronze)_90%,transparent)] after:content-['']",
-          "max-mobile:after:top-0 max-mobile:after:bottom-0 max-mobile:after:right-auto max-mobile:after:left-[0.45rem] max-mobile:after:h-auto max-mobile:after:w-[0.1rem] max-mobile:after:bg-[linear-gradient(to_bottom,transparent,var(--color-bronze)_17%,var(--color-bronze)_83%,transparent)]",
-        )}
-      >
-        {C.regions.map((region) => (
-          <li
-            key={region}
-            className={clsx(
-              "relative z-1 flex min-w-0 flex-col items-center gap-8 px-[0.4rem] font-montserrat text-[1.2rem] font-bold tracking-[0.24rem] text-dark-blue/75 uppercase",
-              "max-mobile:min-h-24 max-mobile:flex-row max-mobile:gap-[2.4rem] max-mobile:px-0 max-mobile:text-left max-mobile:text-[2rem] max-mobile:tracking-[0.08rem]",
-              "before:block before:size-4 before:shrink-0 before:rounded-full before:bg-bronze before:content-['']",
-            )}
+      <div className={S.copy}>
+        <p className={S.label}>{C.label}</p>
+        <h2 id="online-service-title">
+          {C.title} <em>{C.emphasis}</em>
+        </h2>
+        <p className={S.description}>{C.description}</p>
+      </div>
+      <svg className={S.map} viewBox="0 0 405 404" aria-hidden="true">
+        <image
+          href="/online-service/brasil.svg"
+          width="405"
+          height="404"
+          className={S.baseMap}
+        />
+        {C.regions.map(({ name, x, y }, index) => (
+          <g
+            key={name}
+            className={S.marker}
+            style={regionStyle(index, { x, y })}
           >
-            <span>{region}</span>
+            <circle cx={x} cy={y} r="11" fill="var(--color-dark-blue)" />
+            <circle
+              cx={x}
+              cy={y}
+              r="9.2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              className={S.markerRing}
+            />
+            <circle cx={x} cy={y} r="4.5" fill="currentColor" />
+          </g>
+        ))}
+      </svg>
+      <ol className={S.track}>
+        {C.regions.map(({ name }, index) => (
+          <li key={name} style={regionStyle(index)}>
+            <span className={S.dot} aria-hidden="true" />
+            <span className={S.name}>{name}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 };
