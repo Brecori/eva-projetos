@@ -3,7 +3,7 @@ export const C = {
   title: "Em todo o",
   emphasis: "Brasil",
   description:
-    "Onde você estiver, nossa equipe transforma ideias em projetos exclusivos, com a mesma atenção aos detalhes.",
+    "Precisa de um arquiteto para construir ou reformar? Nossa equipe desenvolve projetos de arquitetura e engenharia civil online em todo o Brasil.",
   // Posições no viewBox de brasil.svg, na ordem de preenchimento da linha.
   regions: [
     { name: "Norte", x: 146, y: 96 },
