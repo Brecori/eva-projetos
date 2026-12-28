@@ -1,0 +1,129 @@
+.strip {
+  --gold: var(--color-gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-dark-blue);
+  color: var(--color-cream);
+  font-family: var(--font-manrope), sans-serif;
+  padding: clamp(38px, 4.5vw, 96px) var(--gutter);
+  overflow: hidden;
+  scroll-margin-top: var(--nav-offset);
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 1.25vw;
+  color: var(--gold);
+  font-size: clamp(14px, 1.04vw, 20px);
+  font-weight: 550;
+}
+.label::before {
+  content: "";
+  width: 4.5vw;
+  height: 1px;
+  background: currentColor;
+}
+.strip ul,
+.strip li {
+  display: flex;
+  align-items: center;
+}
+.strip ul {
+  gap: 3vw;
+}
+.strip li {
+  gap: 1.65vw;
+}
+.strip li + li {
+  border-left: 1px solid color-mix(in srgb, var(--color-cream) 20%, transparent);
+  padding-left: 3vw;
+}
+.number {
+  font:
+    400 clamp(68px, 8.6vw, 170px) / 0.98 var(--font-bodoni),
+    serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.05em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.number [data-count] {
+  display: inline-block;
+  text-align: right;
+  min-width: 1ch;
+}
+.strip li:first-child [data-count] {
+  min-width: 1.65ch;
+}
+.caption {
+  max-width: 13ch;
+  font-size: clamp(14px, 1.3vw, 25px);
+  line-height: 1.4;
+  font-weight: 450;
+}
+.strip li:first-child .caption {
+  max-width: 10ch;
+}
+@media (width <= 800px),
+  (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {
+  .strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 38px var(--gutter);
+  }
+  .label {
+    gap: 12px;
+  }
+  .strip ul {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .strip li {
+    gap: 2.4vw;
+  }
+  .strip li + li {
+    padding-left: 5vw;
+  }
+  .number {
+    font-size: clamp(38px, 10vw, 76px);
+  }
+  .caption {
+    font-size: clamp(13px, 2.85vw, 18px);
+  }
+}
+@media (width < 370px) {
+  .strip li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .strip li + li {
+    padding-left: 8vw;
+  }
+  .number [data-count],
+  .strip li:first-child [data-count] {
+    text-align: left;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strip:not([data-visible]) .label {
+    animation: none;
+  }
+  .strip[data-visible] li {
+    animation: rise 0.85s cubic-bezier(0.22, 0.78, 0.22, 1) 0.28s backwards;
+  }
+  .strip[data-visible] li + li {
+    animation-delay: 0.46s;
+  }
+  .strip[data-visible="false"] :is(.label, li) {
+    animation-play-state: paused;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
