@@ -145,14 +145,14 @@ p.label::before {
 }
 .credits {
   justify-content: space-between;
-  padding: clamp(16px, 1.65vw, 32px) var(--gutter);
+  padding: clamp(14px, 1.1vw, 20px) var(--gutter);
   background: var(--color-dark-blue);
   color: var(--color-cream);
-  font-size: clamp(12px, 0.84vw, 16px);
+  font-size: clamp(12px, 0.8vw, 14px);
 }
 .credits img {
   width: auto;
-  height: clamp(24px, 2.4vw, 46px);
+  height: clamp(22px, 1.6vw, 30px);
 }
 @media (width < 801px),
   (width <= 1280px) and (orientation: portrait) and (pointer: coarse) {

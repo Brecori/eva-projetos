@@ -29,7 +29,7 @@
 :root {
   --copy-size: clamp(15px, 1.24vw, 23px);
   --gutter: 6.4vw;
-  --nav-offset: 76px;
+  --nav-offset: 70px;
   --ease-editorial: cubic-bezier(0.22, 0.78, 0.2, 1);
   --ease-ui: cubic-bezier(0.2, 0.72, 0.22, 1);
 }
@@ -101,19 +101,10 @@ textarea {
 }
 
 html {
-  font-size: calc(100vw / 1920 * 10);
   text-size-adjust: none;
   -moz-text-size-adjust: none;
   -ms-text-size-adjust: none;
   -webkit-text-size-adjust: none;
-
-  @media (max-width: 1024px) {
-    font-size: calc(100vw / 1024 * 10);
-  }
-
-  @media (max-width: 599px) {
-    font-size: calc(100vw / 599 * 10);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

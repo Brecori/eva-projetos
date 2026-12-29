@@ -1,19 +1,19 @@
 .toggle {
   display: flex;
-  gap: clamp(9px, 1.05vw, 20px);
+  gap: clamp(9px, 0.88vw, 16px);
   justify-self: start;
   align-items: center;
   min-height: 44px;
   font:
-    550 clamp(12.5px, 0.92vw, 16px) var(--font-manrope),
+    550 clamp(12.5px, 0.84vw, 15px) var(--font-manrope),
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.13em;
 }
 .icon {
-  width: clamp(24px, 2.15vw, 41px);
+  width: clamp(23px, 1.8vw, 33px);
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 .icon::before,
 .icon::after {
@@ -30,10 +30,10 @@
   transform: scaleX(1);
 }
 .toggle[aria-expanded="true"] .icon::before {
-  transform: translateY(4.75px) rotate(45deg);
+  transform: translateY(4.25px) rotate(45deg);
 }
 .toggle[aria-expanded="true"] .icon::after {
-  transform: translateY(-4.75px) rotate(-45deg);
+  transform: translateY(-4.25px) rotate(-45deg);
   transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
